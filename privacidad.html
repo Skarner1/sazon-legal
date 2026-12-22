@@ -13,7 +13,7 @@
 <header class="portada">
   <a class="marca" href="index.html">Sazón</a>
   <h1>Política de Privacidad</h1>
-  <p class="fecha">Última actualización: 1 de octubre de 2026 · Aplica a la aplicación Android <strong>Sazón</strong> (<code>com.ivanc.sazon</code>), versión 1.0.0 y posteriores.</p>
+  <p class="fecha">Última actualización: 22 de diciembre de 2026 · Aplica a la aplicación Android <strong>Sazón</strong> (<code>com.ivanc.sazon</code>), versión 1.0.0 y posteriores.</p>
 </header>
 
 <div class="resumen">
@@ -33,11 +33,12 @@
   <li>Identificadores: no se usa el identificador de publicidad de Android, ni el ID de instalación, ni la dirección MAC, ni el IMEI, ni ninguna huella del dispositivo.</li>
   <li>Ubicación: ni precisa ni aproximada.</li>
   <li>Contactos, mensajes, llamadas, calendario ni historial de navegación.</li>
-  <li>Datos de uso o analítica: no se mide qué pantallas abres, cuánto tiempo usas la aplicación ni qué recetas cocinas.</li>
+  <li>Datos de uso o analítica: no se mide qué pantallas abres ni cuánto tiempo usas la aplicación. El historial de lo que cocinas es para ti y se queda en tu teléfono.</li>
+  <li>Audio: el control por voz no graba ni guarda lo que dices (ver el apartado 4).</li>
   <li>Informes de errores: la aplicación no incorpora ninguna herramienta de registro de fallos (<em>crash reporting</em>).</li>
   <li>Datos de salud, financieros, biométricos ni ninguna otra categoría de datos sensibles.</li>
 </ul>
-<p>Tampoco hay publicidad, ni redes publicitarias, ni SDK de terceros de analítica, atribución o marketing integrados en la aplicación.</p>
+<p>Tampoco hay publicidad, ni redes publicitarias, ni SDK de terceros de analítica, atribución o marketing integrados en la aplicación. El único componente de terceros que trae estadísticas propias es el que lee texto en las fotos, y no puede enviarlas (ver «Acceso a internet» en el apartado 4).</p>
 
 <h2>3. Qué datos se guardan en tu dispositivo</h2>
 <p>Sazón sirve para organizar tu cocina, así que guarda lo que tú escribes. Esa información permanece en tu teléfono, en el área privada de la aplicación, a la que Android no da acceso a otras aplicaciones:</p>
@@ -50,8 +51,11 @@
     <tr><td>Recetas: título, categoría, porciones, tiempos, ingredientes, pasos y notas</td><td>Base de datos local (SQLite) dentro de la aplicación</td><td>Mostrar y editar tu recetario</td></tr>
     <tr><td>Fotos que eliges para tus recetas</td><td>Carpeta privada de la aplicación; en la base de datos sólo queda la ruta del archivo</td><td>Ilustrar la receta en la lista y en su ficha</td></tr>
     <tr><td>Plan semanal de comidas</td><td>Base de datos local</td><td>Mostrar qué toca cada día y avisarte a la hora de comer</td></tr>
-    <tr><td>Lista de compras e inventario de tu cocina</td><td>Base de datos local</td><td>Saber qué tienes y qué falta</td></tr>
-    <tr><td>Preferencias: tema claro u oscuro, sistema de unidades, avisos activados, horas de los recordatorios y comidas visibles del plan</td><td>Base de datos local</td><td>Recordar cómo quieres usar la aplicación</td></tr>
+    <tr><td>Lista de compras e inventario de tu cocina, con la fecha de vencimiento y el lugar donde guardas cada cosa si los anotas</td><td>Base de datos local</td><td>Saber qué tienes, qué falta y qué está por vencer</td></tr>
+    <tr><td>Precios que anotas: el último que pagaste por cada ingrediente y por qué cantidad</td><td>Base de datos local</td><td>Estimar cuánto cuesta una receta, la lista de compras y la semana</td></tr>
+    <tr><td>Historial de lo que cocinas: receta, fecha, porciones, calificación y tu nota personal</td><td>Base de datos local</td><td>Mostrarte cuántas veces hiciste cada receta y cómo te quedó, y calcular tu racha y tus logros, que también se guardan</td></tr>
+    <tr><td>Widget de la pantalla de inicio, si lo pones: una copia de las comidas planeadas de los próximos días y de cuánto falta comprar</td><td>Preferencias privadas de la aplicación</td><td>Mostrar qué cocinas hoy sin abrir la aplicación. Lo que muestra lo ve cualquiera que mire tu pantalla</td></tr>
+    <tr><td>Preferencias: tema claro u oscuro, sistema de unidades, avisos activados, horas de los recordatorios, comidas visibles del plan y lo que cuentas en la bienvenida (si comes vegetariano, presupuesto y cuántas personas son)</td><td>Base de datos local</td><td>Recordar cómo quieres usar la aplicación</td></tr>
   </tbody>
 </table>
 </div>
@@ -65,14 +69,16 @@
     <tr><th>Permiso o función</th><th>Para qué se usa</th></tr>
   </thead>
   <tbody>
-    <tr><td>Notificaciones (<code>POST_NOTIFICATIONS</code>)</td><td>Avisar cuando termina un temporizador de cocina y recordarte la hora de cada comida. Las notificaciones se generan en el propio dispositivo: no hay notificaciones push ni servidores de mensajería.</td></tr>
+    <tr><td>Notificaciones (<code>POST_NOTIFICATIONS</code>)</td><td>Avisar cuando termina un temporizador de cocina, recordarte la hora de cada comida y, si lo activas, avisarte cada mañana lo que tienes por vencer. Las notificaciones se generan en el propio dispositivo: no hay notificaciones push ni servidores de mensajería.</td></tr>
     <tr><td>Alarmas exactas (<code>USE_EXACT_ALARM</code>, <code>SCHEDULE_EXACT_ALARM</code>)</td><td>Que el aviso del temporizador suene a la hora exacta aunque la aplicación esté cerrada o el teléfono en reposo.</td></tr>
+    <tr><td>Arranque del teléfono (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>Volver a programar los avisos pendientes después de reiniciar el teléfono, porque Android los olvida.</td></tr>
     <tr><td>Vibración (<code>VIBRATE</code>)</td><td>Acompañar el aviso del temporizador.</td></tr>
-    <tr><td>Cámara y galería</td><td>Sólo cuando tú pulsas para añadir una foto a una receta. Se abre el selector del sistema, y la imagen que eliges se copia al almacenamiento privado de la aplicación. La foto no se analiza, no se sube a ningún sitio y puedes borrarla desde la receta.</td></tr>
+    <tr><td>Micrófono (<code>RECORD_AUDIO</code>)</td><td>Sólo si enciendes el control por voz del modo cocina («siguiente», «anterior», «repetir»); el permiso se pide en ese momento. La aplicación usa únicamente el reconocimiento de voz de Android que funciona dentro del teléfono, sin conexión: si tu teléfono no lo tiene, la opción no aparece. Sazón recibe las palabras reconocidas y no graba ni guarda el audio. El micrófono se apaga cuando apagas la opción, sales del modo cocina o cambias de aplicación.</td></tr>
+    <tr><td>Cámara y galería</td><td>Cuando tú pulsas para añadir una foto a una receta: la imagen que eliges se copia al almacenamiento privado de la aplicación y puedes borrarla desde la receta. También cuando importas una receta desde la foto de una hoja: el texto se reconoce dentro del teléfono, sin conexión, y la foto se borra al terminar de leerla. Ninguna se sube a ningún sitio.</td></tr>
     <tr><td>Selector de archivos</td><td>Sólo cuando tú exportas o importas un respaldo, para elegir dónde guardarlo o qué archivo leer.</td></tr>
     <tr><td>Síntesis de voz (lectura de pasos)</td><td>En el modo cocina, la aplicación puede leer los pasos en voz alta. Para ello entrega el texto del paso al motor de voz instalado en tu teléfono (el de Google, Samsung u otro). Ese motor es un componente del sistema ajeno a Sazón, y su tratamiento del texto se rige por la política de privacidad de su fabricante; algunos motores pueden procesarlo en sus servidores. Si prefieres evitarlo, desactiva «Leer los pasos en voz alta» en Configuración.</td></tr>
     <tr><td>Mantener la pantalla encendida</td><td>Que la pantalla no se apague mientras cocinas paso a paso.</td></tr>
-    <tr><td>Acceso a internet</td><td><strong>No se solicita.</strong> La versión publicada no declara el permiso <code>android.permission.INTERNET</code>, de modo que Android bloquea cualquier conexión de red desde la aplicación.</td></tr>
+    <tr><td>Acceso a internet</td><td><strong>No se solicita.</strong> La versión publicada no declara el permiso <code>android.permission.INTERNET</code>, de modo que Android bloquea cualquier conexión de red desde la aplicación. El componente de Google que reconoce el texto de las fotos (ML Kit) trae su propio envío de estadísticas de uso: sin ese permiso no puede enviar nada.</td></tr>
   </tbody>
 </table>
 </div>
@@ -81,8 +87,8 @@
 <p>Sazón <strong>no comparte, vende, cede ni transfiere datos a nadie</strong>: ni a terceros, ni a empresas vinculadas, ni a intermediarios de datos, ni para fines publicitarios. No existe ningún encargado del tratamiento, porque no hay datos que tratar fuera de tu dispositivo.</p>
 <p>Hay tres situaciones en las que información puede salir del dispositivo, y en las tres eres tú quien lo decide y lo inicia:</p>
 <ul>
-  <li><strong>Exportar un respaldo.</strong> La opción «Exportar respaldo» genera un archivo JSON con tus recetas, tu inventario y tu lista de compras, y lo entrega a la aplicación que tú elijas en el diálogo del sistema (mensajería, correo, almacenamiento en la nube, etc.). Desde ese momento el archivo está en manos de esa aplicación o servicio y se rige por sus condiciones y su política de privacidad, no por esta. El archivo no está cifrado: guárdalo donde consideres seguro.</li>
-  <li><strong>Compartir contenido.</strong> Si usas el menú de compartir del sistema para enviar un texto o una receta, los datos van a la aplicación de destino que elijas.</li>
+  <li><strong>Exportar un respaldo.</strong> La opción «Exportar respaldo» genera un archivo JSON con tus recetas, tu plan, tu inventario, tu lista de compras, tus precios, tu historial y tus logros (sin las fotos), y lo entrega a la aplicación que tú elijas en el diálogo del sistema (mensajería, correo, almacenamiento en la nube, etc.). Desde ese momento el archivo está en manos de esa aplicación o servicio y se rige por sus condiciones y su política de privacidad, no por esta. El archivo no está cifrado: guárdalo donde consideres seguro.</li>
+  <li><strong>Compartir contenido.</strong> Si usas el menú de compartir del sistema para enviar tu lista de compras o la imagen de una receta, que lleva su foto, su nombre y sus ingredientes, los datos van a la aplicación de destino que elijas.</li>
   <li><strong>Motor de voz del sistema.</strong> Tal como se explica en el apartado 4, si activas la lectura de pasos, el texto del paso se entrega al motor de voz del teléfono.</li>
 </ul>
 <p>Al margen de la aplicación, Google Play recoge sus propios datos al distribuirla e instalarla (por ejemplo, instalaciones y fallos agregados). Ese tratamiento lo realiza Google, no nosotros, y se rige por la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>.</p>
